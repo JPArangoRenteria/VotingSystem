@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore, compare, and simulate six voting methods in your browser.">
+  <title>Voting System Simulator</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <p class="eyebrow">Election-method research tool</p>
+      <h1>Voting System Simulator</h1>
+      <p class="lede">Generate voter preferences and compare how different methods choose a winner.</p>
+    </header>
+
+    <section class="layout">
+      <form class="panel controls" id="simulation-form">
+        <h2>Simulation setup</h2>
+
+        <label for="voters">Voters
+          <input id="voters" name="voters" type="number" min="1" max="100000" value="100" required>
+        </label>
+
+        <label for="candidates">Candidates
+          <input id="candidates" name="candidates" type="number" min="2" max="26" value="4" required>
+        </label>
+
+        <label for="simulations">Simulations
+          <input id="simulations" name="simulations" type="number" min="1" max="10000" value="20" required>
+        </label>
+
+        <label for="model">Preference model
+          <select id="model" name="model">
+            <option value="impartial">Impartial culture</option>
+            <option value="single-peaked">Single-peaked</option>
+          </select>
+        </label>
+
+        <label for="seed">Random seed <span>(optional)</span>
+          <input id="seed" name="seed" type="text" placeholder="e.g. election-2026">
+        </label>
+
+        <label for="approvalK">Approval threshold
+          <input id="approvalK" name="approvalK" type="number" min="1" max="26" value="2">
+        </label>
+
+        <div class="actions">
+          <button class="primary" id="run-button" type="submit">Run simulation</button>
+          <button class="secondary" id="export-button" type="button">Export CSV</button>
+        </div>
+
+        <div class="progress-label" id="status" role="status" aria-live="polite">Ready</div>
+        <div class="progress" role="progressbar" aria-label="Simulation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="progress-bar"></div>
+        </div>
+      </form>
+
+      <section class="panel results">
+        <h2>Results</h2>
+        <div id="empty-state" class="empty-state">Run a simulation to compare voting methods.</div>
+        <div id="summary" hidden></div>
+        <div class="table-scroll" id="table-wrapper"></div>
+      </section>
+    </section>
+
+    <section class="panel chart-panel">
+      <h2>Winner comparison</h2>
+      <canvas id="comparison-chart" aria-label="Chart comparing winner counts by voting method"></canvas>
+    </section>
+  </main>
+
+  <script src="VotingSystem.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
